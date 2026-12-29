@@ -126,59 +126,15 @@
             3 Uncensored AI Tools
           </h2>
           <p id="status-subtitle" class="text-base sm:text-lg font-medium text-zinc-200">
-            Follow <span class="text-white font-bold">@NINJA____1</span> on X to unlock all 3 links
+            Click any tool below to open it
           </p>
         </div>
       </div>
 
-      <!-- Follow CTA -->
-      <div id="gate-box" class="space-y-4">
-        <a
-          id="follow-btn"
-          href="https://x.com/intent/follow?screen_name=NINJA____1"
-          target="_blank"
-          rel="noopener"
-          class="btn-shimmer relative overflow-hidden w-full py-4 px-6 rounded-2xl bg-white text-zinc-950 font-extrabold text-base sm:text-lg flex items-center justify-center gap-3 shadow-lg shadow-white/10 hover:scale-[1.01] active:scale-[0.99] transition-transform"
-        >
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          <span id="follow-btn-text">Follow @NINJA____1 to Unlock</span>
-        </a>
-
-        <!-- Verifying Bar -->
-        <div id="verify-wrap" class="hidden space-y-2 pt-1">
-          <div class="flex items-center justify-between text-sm font-mono font-semibold text-emerald-400">
-            <span id="verify-label">Checking follow...</span>
-            <span id="verify-pct">0%</span>
-          </div>
-          <div class="h-2 w-full rounded-full bg-zinc-800 overflow-hidden">
-            <div id="verify-bar" class="h-full w-0 bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full transition-all duration-150"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Unlocked Banner -->
-      <div id="unlocked-badge" class="hidden items-center justify-center gap-2.5 py-3 px-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm sm:text-base font-semibold">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-        <span>Unlocked! Click any tool below</span>
-      </div>
-
       <!-- 3 Tools List -->
       <div class="relative">
-        <!-- Lock Overlay -->
-        <div id="lock-overlay" class="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none">
-          <div class="w-14 h-14 rounded-2xl bg-zinc-900 border border-zinc-700 flex items-center justify-center shadow-xl">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-          </div>
-          <span class="text-sm sm:text-base font-bold text-white mt-3 bg-zinc-950/90 px-4 py-1.5 rounded-full border border-zinc-700">
-            Follow above to reveal links
-          </span>
-        </div>
-
         <!-- Tool Cards -->
-        <div id="tools-list" class="tool-locked space-y-4">
+        <div id="tools-list" class="tool-unlocked space-y-4">
           <a href="https://shannon-ai.com" target="_blank" rel="noopener" class="group flex items-center justify-between p-5 rounded-2xl bg-zinc-900/90 border border-zinc-800 hover:border-emerald-500/70 hover:bg-zinc-900 transition-all">
             <div class="flex items-center gap-4">
               <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center font-mono font-extrabold text-emerald-400 text-base">
@@ -229,114 +185,8 @@
       <!-- Footer -->
       <div class="pt-3 border-t border-zinc-800 flex items-center justify-between text-sm sm:text-base text-zinc-300 font-medium">
         <span>By <a href="https://x.com/NINJA____1" target="_blank" rel="noopener" class="text-white font-bold hover:underline">@NINJA____1</a></span>
-        <button id="reset-lock" type="button" class="hidden hover:text-white transition-colors font-mono font-semibold">Lock again</button>
       </div>
     </div>
   </main>
-
-  <script>
-    const followBtn = document.getElementById('follow-btn');
-    const followBtnText = document.getElementById('follow-btn-text');
-    const verifyWrap = document.getElementById('verify-wrap');
-    const verifyBar = document.getElementById('verify-bar');
-    const verifyPct = document.getElementById('verify-pct');
-    const verifyLabel = document.getElementById('verify-label');
-    const gateBox = document.getElementById('gate-box');
-    const unlockedBadge = document.getElementById('unlocked-badge');
-    const lockOverlay = document.getElementById('lock-overlay');
-    const toolsList = document.getElementById('tools-list');
-    const subtitle = document.getElementById('status-subtitle');
-    const resetBtn = document.getElementById('reset-lock');
-
-    function unlockTools(animate = true) {
-      gateBox.classList.add('hidden');
-      lockOverlay.classList.add('hidden');
-      unlockedBadge.classList.remove('hidden');
-      unlockedBadge.classList.add('flex');
-      toolsList.classList.remove('tool-locked');
-      toolsList.classList.add('tool-unlocked');
-      resetBtn.classList.remove('hidden');
-      subtitle.innerHTML = 'Thanks for following <span class="text-white font-bold">@NINJA____1</span>!';
-      if (animate) {
-        toolsList.querySelectorAll('a').forEach((card, i) => {
-          card.style.animationDelay = `${i * 90}ms`;
-          card.classList.add('reveal-card');
-        });
-        launchConfetti();
-      }
-      localStorage.setItem('ninja_unlocked_v1', '1');
-    }
-
-    if (localStorage.getItem('ninja_unlocked_v1') === '1') {
-      unlockTools(false);
-    }
-
-    let unlocking = false;
-    followBtn.addEventListener('click', () => {
-      if (unlocking) return;
-      unlocking = true;
-      followBtnText.textContent = 'Waiting for follow...';
-      verifyWrap.classList.remove('hidden');
-
-      let pct = 0;
-      const timer = setInterval(() => {
-        pct += 4;
-        if (pct >= 100) pct = 100;
-        verifyBar.style.width = pct + '%';
-        verifyPct.textContent = pct + '%';
-        if (pct >= 55) verifyLabel.textContent = 'Unlocking tools...';
-        if (pct === 100) {
-          clearInterval(timer);
-          setTimeout(() => unlockTools(true), 200);
-        }
-      }, 110);
-    });
-
-    resetBtn.addEventListener('click', () => {
-      localStorage.removeItem('ninja_unlocked_v1');
-      location.reload();
-    });
-
-    function launchConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const colors = ['#10b981', '#38bdf8', '#a855f7', '#facc15', '#ffffff'];
-      const pieces = Array.from({ length: 65 }, () => ({
-        x: canvas.width / 2,
-        y: canvas.height / 2,
-        vx: (Math.random() - 0.5) * 12,
-        vy: (Math.random() - 0.7) * 12 - 2,
-        size: Math.random() * 5 + 3,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        alpha: 1,
-        rot: Math.random() * 360
-      }));
-
-      let frame = 0;
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        pieces.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.28;
-          p.alpha -= 0.015;
-          if (p.alpha <= 0) return;
-          ctx.save();
-          ctx.globalAlpha = p.alpha;
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot * Math.PI / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
-          ctx.restore();
-        });
-        frame++;
-        if (frame < 90) requestAnimationFrame(draw);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      draw();
-    }
-  </script>
 </body>
 </html>
